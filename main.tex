@@ -1,0 +1,69 @@
+
+\documentclass{ut-thesis}
+
+% ---------------------------------------------------------------------
+%  METADATA
+% ---------------------------------------------------------------------
+\title{Thesis title}
+\author{Zhuyi Wang}
+\degree{Mater/PhD}
+\department{Department of xxxxx}
+\thesisyear{2026}
+
+\begin{document}
+
+% ---------- TITLE PAGE ----------
+\maketitlepage
+
+% ---------- FRONT MATTER (roman numerals) ----------
+\frontmatter
+
+\begin{abstract}
+Your abstract text is here. double-spaced
+
+\end{abstract}
+
+\begin{acknowledgments}
+
+I would like to thank ...
+
+\end{acknowledgments}
+
+\tableofcontents
+\listoftables
+\listoffigures
+
+\listofabbreviations
+\begin{abbreviations}
+  \abbr{ABC}{born corn}
+  \abbr{DEF}{some other definition}
+  \abbr{GHI}{a longer definition that aligns to the right margin}
+\end{abbreviations}
+
+% ---------- MAIN MATTER (arabic numerals) ----------
+\mainmatter
+\input{chapters/ch1-introduction}
+\input{chapters/ch2-datachapter1}
+
+% ---------- BIBLIOGRAPHY ----------
+\backmatter
+\thesisbibliography{references}
+
+% ---------- APPENDICES ----------
+\appendicesheading
+\appendix
+
+\setcounter{chapter}{2}%  
+
+\appendixitem{2}{file related to chapter 2}
+
+\appendixitem{2}{another file related to chapter 2}
+
+\setcounter{chapter}{3}%  
+
+\appendixitem{3}{file related to chapter 3}
+
+\appendixitem{3}{another file related to chapter 3}
+
+
+\end{document}
