@@ -318,10 +318,17 @@
 % ---------------------------------------------------------------------
 %  BIBLIOGRAPHY HELPER
 % ---------------------------------------------------------------------
+% \newcommand{\thesisbibliography}[1]{%
+%   \bibliographystyle{plain}%
+%   \bibliography{#1}%
+%   \addcontentsline{toc}{chapter}{References}%
+% }
+
 \newcommand{\thesisbibliography}[1]{%
-  \bibliographystyle{plain}%
-  \bibliography{#1}%
+  \clearpage
+  \thesisfrontheading{References}%
   \addcontentsline{toc}{chapter}{References}%
+  \printbibliography[heading=none]%
 }
 
 % ---------------------------------------------------------------------

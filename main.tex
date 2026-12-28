@@ -1,12 +1,22 @@
 
 \documentclass{ut-thesis}
+\usepackage[
+    backend=biber,
+    style=nature,
+    sorting=none,
+    sortcites=true
+]{biblatex}
+
+\DeclareSourcemap{\maps[datatype=bibtex]{\map{\step[fieldset=abstract, null]}}}
+
+\addbibresource{refs.bib}
 
 % ---------------------------------------------------------------------
 %  METADATA
 % ---------------------------------------------------------------------
 \title{Thesis title}
 \author{Zhuyi Wang}
-\degree{Mater/PhD}
+\degree{Master/PhD}
 \department{Department of xxxxx}
 \thesisyear{2026}
 
