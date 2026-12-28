@@ -133,7 +133,7 @@
   \noindent{\normalfont\sffamily\fontsize{16}{16}\selectfont #1\par}%
 }
 \newcommand{\@nsection}[2][]{%
-  \clearpage
+  % \clearpage
   \thispagestyle{fancy}%
   \refstepcounter{section}%
   \addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}%
@@ -312,7 +312,7 @@
 }
 
 \newenvironment{abbreviations}
-  {\par\begingroup\setlength{\parskip}{6pt}}
+  {\par\begingroup\setlength{\parskip}{12pt}}
   {\par\endgroup}
 
 % ---------------------------------------------------------------------
