@@ -3,7 +3,7 @@
 %  University of Toronto thesis class (SGS format rules)
 % =====================================================================
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{ut-thesis}[2025/01/01 University of Toronto thesis class]
+\ProvidesClass{ut-thesis}
 
 % ---------------------------------------------------------------------
 %  BASE CLASS
@@ -18,9 +18,9 @@
 
 \setmainfont{Times New Roman}
 \setsansfont{Arial}
-\setCJKmainfont{FandolKai-Regular}
-\setCJKsansfont{FandolKai-Regular}
-\setCJKmonofont{FandolKai-Regular}
+\setCJKmainfont{KaiTi}
+\setCJKsansfont{KaiTi}
+\setCJKmonofont{KaiTi}
 
 \RequirePackage{setspace}
 \RequirePackage{geometry}
@@ -33,7 +33,6 @@
 \RequirePackage{tabularx}
 \RequirePackage{multirow}
 \RequirePackage{float}
-% \floatplacement{figure}{H}
 \RequirePackage{wrapfig}
 
 % ---------------------------------------------------------------------
@@ -52,18 +51,19 @@
 % ---------------------------------------------------------------------
 \geometry{
   letterpaper,
-  left=1.25in,
-  right=0.75in,
-  top=0.75in,
-  bottom=0.75in,
+  left=3.17cm,
+  right=1.9cm,
+  top=2.54cm,
+  bottom=1.9cm,
   includehead=false,
   includefoot=false
 }
 
 % ---------------------------------------------------------------------
 %  LINE SPACING & LINE BREAKING
+%  True 1.5x line spacing matching Word.
 % ---------------------------------------------------------------------
-\onehalfspacing
+\setstretch{1.5}
 \setlength{\parindent}{0pt}
 \setlength{\parskip}{12pt}
 \raggedright
@@ -95,7 +95,7 @@
 }
 
 % ---------------------------------------------------------------------
-%  CAPTION FORMATTING (Figures & Tables)
+%  CAPTION FORMATTING (Figures & Tables: single-spaced)
 % ---------------------------------------------------------------------
 \DeclareCaptionLabelFormat{boldlabel}{#1 #2}
 \captionsetup{
@@ -133,7 +133,6 @@
   \noindent{\normalfont\sffamily\fontsize{16}{16}\selectfont #1\par}%
 }
 \newcommand{\@nsection}[2][]{%
-  % \clearpage
   \thispagestyle{fancy}%
   \refstepcounter{section}%
   \addcontentsline{toc}{section}{\protect\numberline{\thesection}#2}%
@@ -160,10 +159,10 @@
   \begingroup
   \centering
   {\normalfont\sffamily\fontsize{16}{20}\selectfont\bfseries Chapter \thechapter\par}%
-  \vspace{0.5em}%
+  \vspace{-0.8em}%
   {\normalfont\sffamily\fontsize{16}{20}\selectfont\bfseries #1\par}%
   \endgroup
-  \vspace{1em}%
+  \vspace{10em}%
 }
 
 \renewcommand{\@makeschapterhead}[1]{%
@@ -210,7 +209,7 @@
 }
 
 % ---------------------------------------------------------------------
-%  ABSTRACT
+%  ABSTRACT (2.0x Word-style double spacing)
 % ---------------------------------------------------------------------
 \newenvironment{abstract}
   {%
@@ -231,9 +230,9 @@
     \noindent{\sffamily\fontsize{16}{20}\selectfont\bfseries Abstract\par}%
     \phantomsection%
     \addcontentsline{toc}{chapter}{Abstract}%
-    \begin{spacing}{2}%
+    \begingroup\setstretch{2.0}%
   }
-  {\end{spacing}}
+  {\par\endgroup}
 
 % ---------------------------------------------------------------------
 %  TOC / LOF / LOT FORMATTING (non-bold, 1.5 spacing)
@@ -270,17 +269,17 @@
   \renewcommand{\tableofcontents}{%
     \thesisfrontheading{Table of Contents}%
     \addcontentsline{toc}{chapter}{Table of Contents}%
-    \begingroup\onehalfspacing\@starttoc{toc}\endgroup
+    \begingroup\setstretch{1.5}\@starttoc{toc}\endgroup
   }%
   \renewcommand{\listoftables}{%
     \thesisfrontheading{List of Tables}%
     \addcontentsline{toc}{chapter}{List of Tables}%
-    \begingroup\onehalfspacing\@starttoc{lot}\endgroup
+    \begingroup\setstretch{1.5}\@starttoc{lot}\endgroup
   }%
   \renewcommand{\listoffigures}{%
     \thesisfrontheading{List of Figures}%
     \addcontentsline{toc}{chapter}{List of Figures}%
-    \begingroup\onehalfspacing\@starttoc{lof}\endgroup
+    \begingroup\setstretch{1.5}\@starttoc{lof}\endgroup
   }%
 }
 
@@ -300,7 +299,7 @@
   {}
 
 % ---------------------------------------------------------------------
-%  LIST OF ABBREVIATIONS
+%  LIST OF ABBREVIATIONS (1.5 spacing)
 % ---------------------------------------------------------------------
 \newcommand{\listofabbreviations}{%
   \thesisfrontheading{List of Abbreviations}%
@@ -312,18 +311,12 @@
 }
 
 \newenvironment{abbreviations}
-  {\par\begingroup\setlength{\parskip}{12pt}}
+  {\par\begingroup\setstretch{1.5}\setlength{\parskip}{12pt}}
   {\par\endgroup}
 
 % ---------------------------------------------------------------------
 %  BIBLIOGRAPHY HELPER
 % ---------------------------------------------------------------------
-% \newcommand{\thesisbibliography}[1]{%
-%   \bibliographystyle{plain}%
-%   \bibliography{#1}%
-%   \addcontentsline{toc}{chapter}{References}%
-% }
-
 \newcommand{\thesisbibliography}[1]{%
   \clearpage
   \thesisfrontheading{References}%
