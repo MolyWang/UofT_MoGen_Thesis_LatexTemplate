@@ -69,8 +69,13 @@
 \raggedright
 \hyphenpenalty=10000
 \exhyphenpenalty=0
-\tolerance=9999
-\emergencystretch=3em
+\tolerance=2000
+\emergencystretch=1em
+\clubpenalty=10000      % forbid 1-line orphan at bottom
+\widowpenalty=10000     % forbid 1-line widow at top
+\displaywidowpenalty=10000
+\brokenpenalty=10000
+\raggedbottom
 
 \newenvironment{longquote}
   {\begin{singlespace}\begin{quote}}
