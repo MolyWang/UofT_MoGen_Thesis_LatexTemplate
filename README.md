@@ -14,4 +14,4 @@ This short document provides examples for figures, tables, and citations. This t
 
 In this template, figures stay at the bottom of each page, and words would flow around it. For full-page images, package "afterpage" will make your life easier.
 
-If you compile locally with MikTex and your main file is called "main.tex", remember to run "biber main" before compiling. Otherwise, the citations may not be recognized properly.
+If you compile locally with MikTex and your main file is called "main.tex", remember to run "biber main" and then compile twice. Otherwise, the citations may not be recognized properly.
